@@ -1,0 +1,99 @@
+{
+  "settings": {
+    "save_raw_llm_response": false,
+    "raw_response_retention_days": 7,
+    "chunk_max_tokens": 6000,
+    "comparison_model": "gpt-4.1",
+    "grade_boundaries": {
+      "A": 85,
+      "B": 70,
+      "C": 55
+    },
+    "timeout_seconds": 90,
+    "retry_count": 2
+  },
+  "criteria": [
+    {
+      "criterion_id": "CR-001",
+      "name": "구조 명확성",
+      "weight": 30,
+      "threshold": 70,
+      "version": "v2026.05",
+      "active": true
+    },
+    {
+      "criterion_id": "CR-002",
+      "name": "검색 친화성",
+      "weight": 25,
+      "threshold": 70,
+      "version": "v2026.05",
+      "active": true
+    },
+    {
+      "criterion_id": "CR-003",
+      "name": "표현 일관성",
+      "weight": 25,
+      "threshold": 70,
+      "version": "v2026.05",
+      "active": true
+    },
+    {
+      "criterion_id": "CR-004",
+      "name": "표/목록 해석성",
+      "weight": 20,
+      "threshold": 65,
+      "version": "v2026.05",
+      "active": true
+    }
+  ],
+  "prompts": [
+    {
+      "prompt_id": "PR-001",
+      "role": "Evaluator",
+      "file_name": "evaluator.md",
+      "version": "v2026.05",
+      "active": true
+    },
+    {
+      "prompt_id": "PR-002",
+      "role": "Aggregator",
+      "file_name": "aggregator.md",
+      "version": "v2026.05",
+      "active": true
+    },
+    {
+      "prompt_id": "PR-003",
+      "role": "Comparison",
+      "file_name": "comparison.md",
+      "version": "v2026.05",
+      "active": true
+    }
+  ],
+  "models": [
+    {
+      "model_id": "MO-001",
+      "role": "Evaluator",
+      "provider": "internal",
+      "model_name": "mock-evaluator",
+      "active": true,
+      "timeout_seconds": 90
+    },
+    {
+      "model_id": "MO-002",
+      "role": "Aggregator",
+      "provider": "internal",
+      "model_name": "mock-aggregator",
+      "active": true,
+      "timeout_seconds": 90
+    },
+    {
+      "model_id": "MO-003",
+      "role": "Comparison",
+      "provider": "internal",
+      "model_name": "gpt-4.1",
+      "active": true,
+      "timeout_seconds": 90
+    }
+  ],
+  "change_logs": []
+}

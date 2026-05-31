@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Friendly Document Agent</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <strong>AI Friendly Document Agent</strong>
+      </div>
+      <div></div>
+      <button class="admin-menu-button is-hidden" data-admin-only="true" id="adminMenuButton">Admin 메뉴</button>
+    </header>
+
+    <main>
+      <section class="screen active" id="screen-main">
+        <div class="hero-greeting" id="greeting">안녕하세요. 사용자님</div>
+        <section class="main-panel">
+          <h1>Confluence 문서 AI-readable 평가</h1>
+          <div class="url-row">
+            <input id="urlInput" type="url" value="http://confluence.com/space/page" aria-label="Confluence URL">
+            <button class="primary" id="startButton">평가하기</button>
+          </div>
+        </section>
+
+        <section class="panel">
+          <div class="section-title">이전 평가 이력</div>
+          <table>
+            <thead>
+              <tr><th>문서</th><th>URL</th><th>상태</th><th>등급</th></tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr>
+                <td>AI Agent 운영 가이드</td>
+                <td>http://mirror-confluence.com/space/guide</td>
+                <td>완료</td>
+                <td><span class="history-grade b">B</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <section class="screen" id="screen-progress">
+        <section class="panel progress-panel">
+          <div class="target-title">AI Friendly Document Agent 설계 문서</div>
+          <div class="target-url">http://mirror-confluence.com/space/page</div>
+          <div class="progress-bar" aria-label="평가 진행률"><span></span></div>
+          <div class="progress-meta"><strong>진행률 64%</strong><span>예상 잔여 시간 1분 20초</span></div>
+          <div class="spinner" aria-hidden="true"></div>
+          <p class="status-copy">문서 구조를 분석하고 있습니다. 일시적인 오류가 생기면 자동으로 다시 시도합니다.</p>
+          <ol class="steps">
+            <li class="done">문서 수집 완료</li>
+            <li class="done">Chunk 분할 완료</li>
+            <li class="active">Evaluator LLM 평가 진행중</li>
+            <li>Aggregator 결과 통합 대기</li>
+          </ol>
+        </section>
+      </section>
+
+      <section class="screen" id="screen-result">
+        <section class="report">
+          <div class="summary-card">
+            <h2>문서 전체 평가 요약</h2>
+            <p>문서의 목적과 평가 흐름은 비교적 명확하지만, 긴 문단과 의미가 모호한 표 컬럼 때문에 AI가 핵심 액션을 안정적으로 추출하기 어렵습니다.</p>
+            <div class="summary-grid">
+              <div class="grade-box">B 등급</div>
+              <div>
+                <strong>수정 제안: 7건</strong>
+                <p>주요 리스크: 결론 위치가 늦고, 표 컬럼 의미가 일부 불명확합니다.</p>
+              </div>
+            </div>
+          </div>
+
+          <aside class="criteria-card">
+            <h2>평가항목별 등급</h2>
+            <div class="criteria-row"><span>구조 명확성</span><strong>B</strong></div>
+            <div class="criteria-row"><span>검색 친화성</span><strong>B</strong></div>
+            <div class="criteria-row"><span>표현 일관성</span><strong>A</strong></div>
+          </aside>
+        </section>
+
+        <section class="suggestion-layout">
+          <article class="preview" id="preview">
+            <h2>Preview</h2>
+            <p data-suggestion="S-001">프로젝트 배경 설명 후 결론을 제시합니다. 이 문단은 상단 요약으로 이동하면 AI가 문서 목적을 더 빠르게 파악할 수 있습니다.</p>
+            <p>세부 설명이 이어집니다. 평가 기준, 운영 방식, 예외 상황, Admin 설정 등이 길게 나열됩니다.</p>
+            <p data-suggestion="S-002">상태 / 담당 / 일정 표기는 사람이 보기에는 익숙하지만 AI가 컬럼 의미를 명확히 구분하기 어렵습니다.</p>
+            <p>재평가 결과가 낮아진 경우 같은 화면에서 하락 사유를 확인할 수 있어야 합니다.</p>
+          </article>
+
+          <aside class="suggestions">
+            <h2>수정 제안</h2>
+            <button class="suggestion active" data-suggestion="S-001">핵심 결론을 문서 상단에 요약</button>
+            <button class="suggestion" data-suggestion="S-002">표 제목과 컬럼 의미 보강</button>
+            <div class="detail" id="suggestionDetail">
+              <strong>핵심 결론을 문서 상단에 요약</strong>
+              <p>문서 상단에 목적, 결론, 후속 액션을 먼저 제시합니다.</p>
+              <button class="primary">반영하기</button>
+            </div>
+          </aside>
+        </section>
+
+        <div class="result-actions">
+          <button class="primary" id="newEvaluationButton">새로 평가하기</button>
+        </div>
+      </section>
+
+      <section class="screen" id="screen-admin">
+        <div class="admin-layout">
+          <aside class="panel admin-nav">
+            <button class="admin-nav-item active" data-admin-view="dashboard">Dashboard</button>
+            <button class="admin-nav-item" data-admin-view="criteria">평가 기준 관리</button>
+            <button class="admin-nav-item" data-admin-view="prompts">프롬프트 관리</button>
+            <button class="admin-nav-item" data-admin-view="settings">시스템 설정</button>
+            <button class="admin-nav-item" data-admin-view="models">모델 설정</button>
+            <button class="admin-nav-item" data-admin-view="history">평가 이력</button>
+          </aside>
+
+          <section class="admin-content">
+            <div class="admin-view active" id="admin-dashboard">
+              <div class="metric-grid" id="adminMetrics"></div>
+              <div class="management-grid">
+                <button class="manage-card" data-admin-view="criteria"><h3>평가 기준 관리</h3><p>버전, 항목, 가중치, threshold</p></button>
+                <button class="manage-card" data-admin-view="prompts"><h3>프롬프트 관리</h3><p>Evaluator, Aggregator, Comparison</p></button>
+                <button class="manage-card" data-admin-view="models"><h3>모델 설정</h3><p>모델 목록, 활성 상태, timeout</p></button>
+                <button class="manage-card" data-admin-view="history"><h3>평가 이력</h3><p>Admin 상세, parsed response</p></button>
+              </div>
+              <div class="split-admin">
+                <div class="panel">
+                  <div class="section-title">최근 평가 이력</div>
+                  <table>
+                    <thead><tr><th>문서명</th><th>등급</th><th>상태</th><th>요청자</th></tr></thead>
+                    <tbody id="adminRecentHistory"></tbody>
+                  </table>
+                </div>
+                <div class="panel" id="adminSettingsSummary"></div>
+              </div>
+            </div>
+
+            <div class="admin-view" id="admin-criteria">
+              <div class="section-title">평가 기준 관리</div>
+              <p class="muted">기준명, 버전, 가중치, threshold, 활성 상태를 관리합니다. 활성 기준만 실제 평가 프롬프트에 반영됩니다.</p>
+              <div id="criteriaList" class="admin-list"></div>
+            </div>
+
+            <div class="admin-view" id="admin-prompts">
+              <div class="section-title">프롬프트 관리</div>
+              <p class="muted">Evaluator, Aggregator, Comparison 프롬프트 버전과 활성 상태를 관리합니다.</p>
+              <div id="promptList" class="admin-list"></div>
+            </div>
+
+            <div class="admin-view" id="admin-settings">
+              <div class="section-title">시스템 설정</div>
+              <div id="settingsForm" class="settings-form"></div>
+            </div>
+
+            <div class="admin-view" id="admin-models">
+              <div class="section-title">모델 설정</div>
+              <p class="muted">역할별 모델, provider, timeout, 활성 상태를 관리합니다.</p>
+              <div id="modelList" class="admin-list"></div>
+            </div>
+
+            <div class="admin-view" id="admin-history">
+              <div class="section-title">전체 평가 이력</div>
+              <table>
+                <thead><tr><th>문서명</th><th>URL</th><th>상태</th><th>등급</th><th>요청자</th></tr></thead>
+                <tbody id="adminHistory"></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

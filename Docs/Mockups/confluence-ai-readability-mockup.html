@@ -1,0 +1,1469 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Friendly Document Agent Mockup</title>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --panel: #ffffff;
+      --panel-2: #f8fafc;
+      --ink: #151b26;
+      --muted: #536071;
+      --muted-2: #748094;
+      --line: #d9e0e8;
+      --line-strong: #aab5c3;
+      --teal: #00756f;
+      --teal-strong: #005f5a;
+      --teal-soft: #e2f4f1;
+      --blue: #2457d6;
+      --blue-soft: #e8eefc;
+      --amber: #986313;
+      --amber-soft: #fff2cf;
+      --red: #b9340a;
+      --red-soft: #fff0e8;
+      --green: #1f7440;
+      --green-soft: #e8f5ec;
+      --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 10px 28px rgba(15, 23, 42, .04);
+      --radius: 8px;
+      font-family: "Segoe UI", "Malgun Gothic", "Apple SD Gothic Neo", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      letter-spacing: 0;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    button, input, select, textarea { font: inherit; }
+
+    .app {
+      min-height: 100vh;
+      display: grid;
+      grid-template-rows: 56px 1fr;
+    }
+
+    .topbar {
+      background: var(--panel);
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: minmax(280px, 1fr) auto minmax(280px, 1fr);
+      align-items: center;
+      padding: 0 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      min-width: 260px;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--teal-strong), #335ec9);
+      position: relative;
+    }
+
+    .brand-mark::after {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border: 2px solid #fff;
+      border-left: 0;
+      border-bottom: 0;
+      position: absolute;
+      top: 7px;
+      left: 6px;
+      transform: rotate(45deg);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      border-radius: 8px;
+      padding: 3px;
+      justify-self: center;
+    }
+
+    .tab {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 7px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      min-width: 82px;
+      font-size: 14px;
+    }
+
+    .tab.active {
+      background: var(--panel);
+      color: var(--ink);
+      box-shadow: var(--shadow);
+      font-weight: 700;
+    }
+
+    .topbar-spacer {
+      min-width: 260px;
+    }
+
+    main {
+      width: min(1440px, 100%);
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .screen { display: none; }
+    .screen.active { display: block; }
+
+    .band {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    h1, h2, h3, p { margin-top: 0; }
+
+    h1 {
+      font-size: 26px;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      font-weight: 750;
+    }
+
+    h2 {
+      font-size: 19px;
+      line-height: 1.3;
+      margin-bottom: 0;
+      font-weight: 750;
+    }
+
+    h3 {
+      font-size: 16px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      font-weight: 750;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .btn {
+      border: 1px solid var(--line-strong);
+      background: var(--panel);
+      color: var(--ink);
+      border-radius: 7px;
+      padding: 9px 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      cursor: pointer;
+      min-height: 38px;
+      white-space: nowrap;
+      font-weight: 650;
+    }
+
+    .btn.primary {
+      border-color: var(--teal);
+      background: var(--teal);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .btn.blue {
+      border-color: var(--blue);
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .btn.warning {
+      border-color: #e2a336;
+      background: #fff8e7;
+      color: #6f4d13;
+    }
+
+    .icon {
+      width: 16px;
+      height: 16px;
+      display: inline-block;
+      position: relative;
+      flex: 0 0 16px;
+    }
+
+    .icon.search::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border: 2px solid currentColor;
+      border-radius: 50%;
+      position: absolute;
+      left: 1px;
+      top: 1px;
+    }
+    .icon.search::after {
+      content: "";
+      width: 7px;
+      height: 2px;
+      background: currentColor;
+      transform: rotate(45deg);
+      position: absolute;
+      right: 1px;
+      bottom: 2px;
+    }
+
+    .icon.copy::before {
+      content: "";
+      border: 2px solid currentColor;
+      width: 9px;
+      height: 10px;
+      position: absolute;
+      right: 1px;
+      top: 1px;
+      border-radius: 2px;
+    }
+    .icon.copy::after {
+      content: "";
+      border: 2px solid currentColor;
+      width: 9px;
+      height: 10px;
+      position: absolute;
+      left: 1px;
+      bottom: 1px;
+      border-radius: 2px;
+      background: var(--panel);
+    }
+
+    .icon.play::before {
+      content: "";
+      width: 0;
+      height: 0;
+      border-top: 7px solid transparent;
+      border-bottom: 7px solid transparent;
+      border-left: 11px solid currentColor;
+      position: absolute;
+      left: 4px;
+      top: 1px;
+    }
+
+    .icon.refresh::before {
+      content: "";
+      width: 12px;
+      height: 12px;
+      border: 2px solid currentColor;
+      border-left-color: transparent;
+      border-radius: 50%;
+      position: absolute;
+      top: 1px;
+      left: 1px;
+    }
+
+    .icon.refresh::after {
+      content: "";
+      width: 0;
+      height: 0;
+      border-left: 5px solid currentColor;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      position: absolute;
+      top: 0;
+      right: 1px;
+      transform: rotate(-20deg);
+    }
+
+    .icon.check::before {
+      content: "";
+      width: 11px;
+      height: 6px;
+      border-left: 2px solid currentColor;
+      border-bottom: 2px solid currentColor;
+      transform: rotate(-45deg);
+      position: absolute;
+      left: 2px;
+      top: 3px;
+    }
+
+    .icon.undo::before {
+      content: "";
+      width: 12px;
+      height: 8px;
+      border-top: 2px solid currentColor;
+      border-left: 2px solid currentColor;
+      border-radius: 8px 0 0 0;
+      position: absolute;
+      left: 2px;
+      top: 5px;
+    }
+    .icon.undo::after {
+      content: "";
+      width: 0;
+      height: 0;
+      border-right: 6px solid currentColor;
+      border-top: 4px solid transparent;
+      border-bottom: 4px solid transparent;
+      position: absolute;
+      left: 0;
+      top: 1px;
+    }
+
+    .home-hero {
+      padding: 26px;
+      display: block;
+      text-align: center;
+    }
+
+    .home-hero > div {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .welcome-band {
+      padding: 20px 26px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .welcome-band h1 {
+      margin-bottom: 4px;
+    }
+
+    .url-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      margin: 18px 0 10px;
+    }
+
+    .url-row input {
+      width: 100%;
+      border: 1px solid var(--line-strong);
+      border-radius: 7px;
+      padding: 10px 12px;
+      min-height: 40px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .status-list {
+      display: grid;
+      gap: 10px;
+      padding: 18px;
+      background: var(--panel-2);
+      border-radius: 8px;
+      border: 1px solid var(--line);
+    }
+
+    .status-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .history {
+      margin-top: 20px;
+      padding: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    th, td {
+      border-bottom: 1px solid var(--line);
+      padding: 13px 12px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--muted);
+      font-weight: 700;
+      background: var(--panel-2);
+      font-size: 13px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      min-height: 24px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .badge.a { background: var(--green-soft); color: var(--green); border-color: #b9dfc5; }
+    .badge.b { background: var(--blue-soft); color: var(--blue); border-color: #bed0ff; }
+    .badge.progress { background: #eef0ff; color: #4f46c8; border-color: #c9cdfd; }
+    .badge.c { background: var(--amber-soft); color: var(--amber); border-color: #f0d28a; }
+    .badge.e { background: var(--red-soft); color: var(--red); border-color: #ffd0bd; }
+    .badge.neutral { background: #eef2f6; color: #475467; border-color: #d7dde5; }
+
+    .progress-layout {
+      display: block;
+    }
+
+    .progress-main {
+      padding: 28px;
+    }
+
+    .progress-bar {
+      height: 14px;
+      background: #e6ebf1;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 12px 0 8px;
+      box-shadow: inset 0 0 0 1px rgba(15, 23, 42, .05);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 68%;
+      background: linear-gradient(90deg, #3855c8 0%, #5573e6 52%, #6a9cf4 100%);
+      border-radius: inherit;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: flex-start;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 16px;
+    }
+
+    .steps {
+      display: grid;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 28px 1fr auto;
+      gap: 10px;
+      align-items: center;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+
+    .dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 1px solid var(--line-strong);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .dot.done { background: var(--green-soft); border-color: #9ed2ad; color: var(--green); }
+    .dot.active { background: var(--blue-soft); border-color: #a9c0ff; color: var(--blue); }
+
+    .dot.done {
+      font-size: 0;
+      position: relative;
+    }
+
+    .dot.done::after {
+      content: "";
+      width: 10px;
+      height: 5px;
+      border-left: 2px solid var(--green);
+      border-bottom: 2px solid var(--green);
+      transform: rotate(-45deg);
+      position: absolute;
+      left: 5px;
+      top: 6px;
+    }
+
+    .job-overview {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 10px;
+      margin: 20px 0 8px;
+    }
+
+    .job-stat {
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      border-radius: 8px;
+      padding: 14px 16px;
+      min-height: 0;
+    }
+
+    .job-stat span {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .job-stat strong {
+      display: block;
+      color: var(--ink);
+      font-size: 15px;
+      line-height: 1.35;
+      word-break: break-word;
+    }
+
+    .job-target strong {
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    .job-target code {
+      display: block;
+      color: var(--muted);
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 13px;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+
+    .remaining-time {
+      margin: 0;
+      color: var(--ink);
+      font-size: 14px;
+      text-align: right;
+    }
+
+    .progress-status-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      margin: 10px 0 18px;
+    }
+
+    .spinner {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 3px solid #dbe4ef;
+      border-top-color: #4f63d7;
+      border-right-color: #6a9cf4;
+      animation: spin 1s linear infinite;
+      justify-self: center;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .progress-status-text {
+      text-align: center;
+      color: var(--ink);
+      font-weight: 750;
+      font-size: 16px;
+    }
+
+    .progress-numbers {
+      justify-self: end;
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      color: var(--muted);
+      font-size: 14px;
+      white-space: nowrap;
+    }
+
+    .friendly-status {
+      border: 0;
+      background: transparent;
+      color: #334155;
+      border-radius: 0;
+      padding: 0;
+      margin: 0 0 18px;
+      text-align: center;
+    }
+
+    .friendly-status strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+
+    .side-panel {
+      padding: 20px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.45fr) minmax(260px, .55fr);
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .report-shell {
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      box-shadow: var(--shadow);
+      padding: 20px;
+    }
+
+    .report-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .report-kicker {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .grade-summary {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 18px;
+      align-items: stretch;
+      margin: 10px 0 16px;
+    }
+
+    .grade-box {
+      min-width: 132px;
+      border: 1px solid #bcd3ff;
+      background: #f3f7ff;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .grade-box span {
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .grade-box strong {
+      color: #2457d6;
+      font-size: 42px;
+      line-height: 1;
+      letter-spacing: 0;
+    }
+
+    .grade-box em {
+      color: #2457d6;
+      font-style: normal;
+      font-size: 16px;
+      font-weight: 750;
+      margin-left: 2px;
+    }
+
+    .summary-side {
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .risk-text {
+      margin: 8px 0 0;
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .plain-grade {
+      color: var(--ink);
+      font-weight: 750;
+    }
+
+    .summary-card {
+      padding: 20px;
+      min-height: 168px;
+    }
+
+    .risk-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .comparison {
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      border-left: 4px solid var(--red);
+      background: #fff9f6;
+    }
+
+    .workbench {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 380px;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .preview {
+      padding: 20px;
+      overflow: hidden;
+    }
+
+    .preview-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 12px;
+    }
+
+    .doc {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 24px;
+      line-height: 1.62;
+      font-size: 15px;
+      max-height: 720px;
+      overflow: auto;
+    }
+
+    .doc h2 {
+      font-size: 20px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      margin-bottom: 16px;
+    }
+
+    .doc table {
+      margin: 12px 0;
+      table-layout: fixed;
+      word-break: break-word;
+    }
+
+    .hl {
+      border-radius: 3px;
+      padding: 1px 3px;
+    }
+
+    .hl.pending {
+      background: var(--amber-soft);
+      outline: 1px solid #e8c46a;
+    }
+
+    .hl.applied {
+      background: var(--blue-soft);
+      outline: 1px solid #adc2ff;
+    }
+
+    .suggestions {
+      display: grid;
+      gap: 12px;
+      align-self: start;
+    }
+
+    .suggestion-panel {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+
+    .suggestion-list {
+      display: grid;
+      gap: 8px;
+      max-height: 280px;
+      overflow: auto;
+      padding-right: 4px;
+      margin: 12px 0;
+    }
+
+    .suggestion-row {
+      width: 100%;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 8px;
+      padding: 10px;
+      text-align: left;
+      cursor: pointer;
+      display: grid;
+      gap: 4px;
+      color: var(--ink);
+    }
+
+    .suggestion-row.selected {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, .12);
+      background: #f8faff;
+    }
+
+    .suggestion-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .suggestion-row-title {
+      font-weight: 750;
+      font-size: 14px;
+    }
+
+    .suggestion-row-text {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.4;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .suggestion-detail {
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+      margin-top: 14px;
+    }
+
+    .detail-block {
+      margin-bottom: 12px;
+    }
+
+    .detail-label {
+      display: block;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 750;
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    .suggestion-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .admin-layout {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 18px;
+    }
+
+    .admin-nav {
+      padding: 12px;
+      display: grid;
+      gap: 4px;
+      align-self: start;
+    }
+
+    .nav-item {
+      border: 0;
+      background: transparent;
+      text-align: left;
+      border-radius: 7px;
+      padding: 11px 12px;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .nav-item.active {
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-weight: 700;
+    }
+
+    .metric-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .metric {
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 8px;
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 22px;
+      margin-top: 6px;
+      letter-spacing: 0;
+    }
+
+    .management-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .manage-card {
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      min-height: 126px;
+    }
+
+    .settings-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      border-bottom: 1px solid var(--line);
+      padding: 14px 0;
+    }
+
+    .toggle {
+      width: 44px;
+      height: 24px;
+      border-radius: 999px;
+      background: var(--teal);
+      position: relative;
+    }
+
+    .toggle::after {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      position: absolute;
+      top: 3px;
+      right: 3px;
+    }
+
+    .split-admin {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 360px;
+      gap: 16px;
+    }
+
+    @media (max-width: 980px) {
+      .topbar {
+      height: auto;
+      padding: 12px;
+      align-items: stretch;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+      .brand {
+        min-width: 0;
+        justify-content: flex-start;
+      }
+
+      .topbar-spacer { display: none; }
+
+      .tabs {
+        overflow-x: auto;
+        justify-self: stretch;
+      }
+
+      main { padding: 12px; }
+
+      .home-hero,
+      .progress-layout,
+      .result-grid,
+      .workbench,
+      .admin-layout,
+      .split-admin {
+        grid-template-columns: 1fr;
+      }
+
+      .report-header,
+      .grade-summary {
+        grid-template-columns: 1fr;
+      }
+
+
+      .metric-grid,
+      .management-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .url-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .metric-grid,
+      .management-grid,
+      .suggestion-actions {
+        grid-template-columns: 1fr;
+      }
+
+      th:nth-child(2), td:nth-child(2) {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>AI Friendly Document Agent</span>
+      </div>
+      <nav class="tabs" aria-label="mockup screens">
+        <button class="tab active" data-screen="main">Main</button>
+        <button class="tab" data-screen="progress">평가중</button>
+        <button class="tab" data-screen="result">최종결과</button>
+        <button class="tab" data-screen="admin">Admin</button>
+      </nav>
+      <div class="topbar-spacer" aria-hidden="true"></div>
+    </header>
+
+    <main>
+      <section id="main" class="screen active">
+        <div class="band welcome-band">
+          <h1>안녕하세요. 김지훈님</h1>
+          <p class="muted">SAML 기반 AD 인증으로 사용자 ID를 확인했습니다.</p>
+        </div>
+
+        <div class="band home-hero">
+          <div>
+            <h1>Confluence 문서 AI-readable 평가</h1>
+            <p class="muted">Confluence page URL을 입력하면 문서 구조와 표현을 분석합니다.</p>
+            <div class="url-row">
+              <input value="http://confluence.com/space/page" aria-label="Confluence URL" />
+              <button class="btn blue"><span class="icon search"></span>평가 시작</button>
+            </div>
+            <p class="muted">지원 URL: pageId URL, pretty URL · 예상 소요 시간: 약 30초-2분</p>
+          </div>
+        </div>
+
+        <div class="band history">
+          <div class="section-head">
+            <div>
+              <h2>이전 평가 이력</h2>
+              <p class="muted">본인이 요청한 평가 결과를 다시 열 수 있습니다.</p>
+            </div>
+            <button class="btn"><span class="icon refresh"></span>새로고침</button>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>문서 제목</th>
+                <th>Confluence URL</th>
+                <th>평가일</th>
+                <th>등급</th>
+                <th>상태</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>API 장애 대응 절차</td>
+                <td>http://confluence.com/ops/api-incident</td>
+                <td>2026-05-30 09:42</td>
+                <td><span class="badge b">B</span></td>
+                <td><span class="badge neutral">제안 4개</span></td>
+              </tr>
+              <tr>
+                <td>배포 체크리스트</td>
+                <td>http://confluence.com/dev/release-checklist</td>
+                <td>2026-05-29 18:14</td>
+                <td><span class="badge c">C</span></td>
+                <td><span class="badge neutral">재평가 있음</span></td>
+              </tr>
+              <tr>
+                <td>서비스 온보딩 가이드</td>
+                <td>http://confluence.com/onboarding/service</td>
+                <td>2026-05-28 11:03</td>
+                <td><span class="badge a">A</span></td>
+                <td><span class="badge neutral">완료</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="progress" class="screen">
+        <div class="progress-layout">
+          <div class="band progress-main">
+            <div class="section-head">
+              <div>
+                <h1>평가중입니다</h1>
+                <p class="muted">Confluence 문서를 읽고 AI-readable 기준으로 분석하고 있습니다.</p>
+              </div>
+              <button class="btn warning">평가 취소</button>
+            </div>
+            <div class="job-overview" aria-label="평가 대상">
+              <div class="job-stat job-target">
+                <span>평가 대상 페이지</span>
+                <strong>API 장애 대응 절차</strong>
+                <code>http://confluence.com/ops/api-incident</code>
+              </div>
+            </div>
+            <div class="progress-bar" aria-label="진행률">
+              <div class="progress-fill"></div>
+            </div>
+            <div class="progress-status-row">
+              <span></span>
+              <span class="spinner" aria-hidden="true"></span>
+              <div class="progress-numbers">
+                <span><strong>진행률</strong> 68%</span>
+                <span><strong>예상 잔여 시간</strong> 약 47초</span>
+              </div>
+            </div>
+            <div class="friendly-status">
+              <strong>여러 AI 모델이 문서를 독립적으로 읽고 있습니다.</strong><br />
+              현재 3개 Evaluator가 같은 문서와 같은 기준으로 평가 중입니다. 일시적인 오류가 생기면 자동으로 다시 시도하며, 현재는 재시도 없이 정상 진행 중입니다.
+            </div>
+            <div class="steps">
+              <div class="step"><span class="dot done">1</span><strong>URL 변환</strong><span class="badge a">완료</span></div>
+              <div class="step"><span class="dot done">2</span><strong>Confluence 페이지 수집</strong><span class="badge a">완료</span></div>
+              <div class="step"><span class="dot done">3</span><strong>문서 구조 분석과 chunk 분리</strong><span class="badge a">완료</span></div>
+              <div class="step"><span class="dot active">4</span><strong>3개 Evaluator 독립 평가</strong><span class="badge progress">진행중</span></div>
+              <div class="step"><span class="dot">5</span><strong>Aggregator 재판정</strong><span class="badge neutral">대기</span></div>
+              <div class="step"><span class="dot">6</span><strong>결과 저장</strong><span class="badge neutral">대기</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="result" class="screen">
+        <div class="report-shell">
+          <div class="report-header">
+            <div>
+              <div class="report-kicker">AI Friendly Document Agent Report</div>
+              <h1>최종결과</h1>
+              <p class="muted">최초 평가와 재평가가 같은 화면 구조를 사용합니다.</p>
+            </div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap">
+              <button class="btn"><span class="icon refresh"></span>새 평가 시작하기</button>
+              <button class="btn blue"><span class="icon play"></span>현재 preview 재평가</button>
+            </div>
+          </div>
+
+          <div class="result-grid">
+            <div class="band summary-card">
+              <h2>문서 전체 평가 요약</h2>
+              <p style="margin-top:12px"><strong>API 장애 대응 절차</strong></p>
+              <p class="muted">AI-readable 판정: 개선 필요 · 기준 버전 v2026.05 · 재평가 결과</p>
+              <p>절차의 큰 흐름은 이해 가능하지만 일부 조건, 입력값, 완료 기준이 문장 안에 명확히 드러나지 않습니다. AI Agent가 안정적으로 실행 순서와 판단 조건을 추론하려면 장애 심각도 기준, 확인 대상, 조치 완료 조건을 더 명시해야 합니다.</p>
+              <div class="grade-summary">
+                <div class="grade-box">
+                  <span>평가결과</span>
+                  <div><strong>B</strong><em>등급</em></div>
+                </div>
+                <div class="summary-side">
+                  <p><strong>수정 제안: 4건</strong></p>
+                  <p class="risk-text">주요 리스크는 맥락 충분성, 조건 명확성, 용어 일관성입니다. 일부 절차의 입력값과 완료 기준이 문장 안에 명확히 드러나지 않습니다.</p>
+                </div>
+              </div>
+            </div>
+            <div class="band summary-card">
+              <h2>평가 항목별 등급</h2>
+              <table>
+                <tbody>
+                  <tr><td>구조 명확성</td><td><span class="plain-grade">A</span></td></tr>
+                  <tr><td>맥락 충분성</td><td><span class="plain-grade">C</span></td></tr>
+                  <tr><td>실행 가능성</td><td><span class="plain-grade">B</span></td></tr>
+                  <tr><td>용어 일관성</td><td><span class="plain-grade">C</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="band comparison">
+            <div class="section-head">
+              <div>
+                <h2>재평가 결과가 이전 평가보다 낮아졌습니다</h2>
+                <p class="muted">Comparison LLM이 하락 사유와 추천 다음 조치를 생성합니다.</p>
+              </div>
+              <span class="badge e">Regression</span>
+            </div>
+            <p><strong>하락 사유:</strong> 추천 문구 일부가 기존 섹션에서 사용하던 장애 심각도 용어와 달라져 용어 일관성이 낮아졌습니다. 또한 조치 완료 조건이 새 문구에서는 더 구체화되지 않아 맥락 충분성 등급이 하락했습니다.</p>
+            <p class="muted">추천 다음 조치: 적용한 제안 중 심각도 기준 문구를 원복하거나, 완료 조건을 추가한 뒤 다시 재평가합니다.</p>
+          </div>
+
+          <div class="workbench">
+            <div class="band preview">
+              <div class="preview-toolbar">
+                <div>
+                  <h2>Confluence page preview</h2>
+                  <p class="muted">평가 당시 sanitized HTML 스냅샷 기준</p>
+                </div>
+                <button class="btn"><span class="icon copy"></span>본문 Copy</button>
+              </div>
+              <article class="doc">
+                <h2>API 장애 대응 절차</h2>
+                <p>장애 알림을 받으면 담당자는 <span class="hl pending" id="highlight-1" data-target-card="suggestion-1">적절히 확인하고 조치한다</span>. 알림 ID와 영향 API는 운영 콘솔에서 확인한다.</p>
+                <p>장애 접수 시점에는 서비스 영향 범위와 고객 영향 여부를 먼저 확인한다. 단, 확인 기준이 명확하지 않으면 담당자마다 다른 순서로 대응할 수 있다.</p>
+                <h3>1. 장애 확인</h3>
+                <p>오류율, 응답 지연, 영향 범위를 확인하고 <span class="hl applied" id="highlight-2" data-target-card="suggestion-2">심각도 기준에 따라 조치 우선순위를 결정한다</span>.</p>
+                <p>모니터링 지표는 최근 5분 평균과 최근 30분 추이를 함께 확인한다. <span class="hl pending" id="highlight-3" data-target-card="suggestion-3">문제가 크면 관련 팀에 공유한다</span>.</p>
+                <table>
+                  <thead><tr><th>항목</th><th>확인 기준</th><th>조치</th></tr></thead>
+                  <tbody>
+                    <tr><td>오류율</td><td>5분 평균 2% 이상</td><td>담당 채널 공유</td></tr>
+                    <tr><td>지연</td><td>P95 2초 이상</td><td>원인 API 확인</td></tr>
+                  </tbody>
+                </table>
+                <h3>2. 원인 분류</h3>
+                <p>원인은 배포 변경, 인프라 장애, 외부 연동 장애, 트래픽 급증 중 하나로 우선 분류한다. <span class="hl pending" id="highlight-4" data-target-card="suggestion-4">상황에 맞게 담당자를 지정한다</span>.</p>
+                <p>분류가 완료되면 담당자는 원인 후보와 확인한 근거를 장애 채널에 남긴다. 동일한 장애가 반복되는 경우 이전 장애 기록을 함께 확인한다.</p>
+                <h3>3. 임시 조치</h3>
+                <p>장애 완화가 필요한 경우 feature flag, traffic routing, rollback 중 가능한 조치를 선택한다. <span class="hl applied" id="highlight-5" data-target-card="suggestion-5">조치 전후의 오류율과 응답 시간을 비교하여 완화 여부를 판단한다</span>.</p>
+                <p>임시 조치가 적용된 뒤에도 10분 동안 지표가 안정화되지 않으면 다음 단계의 escalation을 진행한다.</p>
+                <h3>2. 조치 완료</h3>
+                <p>장애가 안정화되면 후속 기록을 남긴다. 단, 완료 조건은 문서에 더 명확히 적어야 한다.</p>
+                <p><span class="hl pending" id="highlight-6" data-target-card="suggestion-6">정상화되었다고 판단되면 종료한다</span>. 이후 사후 분석 문서에는 원인, 조치, 재발 방지 계획을 포함한다.</p>
+              </article>
+            </div>
+
+            <aside class="suggestions suggestion-panel">
+              <div class="section-head">
+                <div>
+                  <h2>수정 제안</h2>
+                  <p class="muted">총 6건 · 목록에서 선택하면 상세를 확인합니다.</p>
+                </div>
+              </div>
+
+              <div class="suggestion-list">
+                <button class="suggestion-row selected" id="suggestion-1" data-target-highlight="highlight-1" data-detail-title="수정 제안 1" data-status="pending" data-original="적절히 확인하고 조치한다" data-analysis="확인 대상과 조치 기준이 모호합니다." data-recommendation="알림 ID, 오류율, 영향 API를 확인한 뒤 심각도 기준에 따라 조치한다.">
+                  <span class="suggestion-row-top"><span class="suggestion-row-title">1. 맥락 충분성</span><span class="badge c">pending</span></span>
+                  <span class="suggestion-row-text">적절히 확인하고 조치한다</span>
+                </button>
+                <button class="suggestion-row" id="suggestion-2" data-target-highlight="highlight-2" data-detail-title="수정 제안 2" data-status="applied" data-original="우선순위를 결정한다" data-analysis="심각도 기준과 판단 조건을 연결했습니다." data-recommendation="심각도 기준에 따라 조치 우선순위를 결정한다.">
+                  <span class="suggestion-row-top"><span class="suggestion-row-title">2. 조건 명확성</span><span class="badge b">applied</span></span>
+                  <span class="suggestion-row-text">심각도 기준에 따라...</span>
+                </button>
+                <button class="suggestion-row" id="suggestion-3" data-target-highlight="highlight-3" data-detail-title="수정 제안 3" data-status="pending" data-original="문제가 크면 관련 팀에 공유한다" data-analysis="문제가 큰 상태를 판단하는 기준과 공유 대상이 불명확합니다." data-recommendation="오류율 5분 평균이 2% 이상이거나 P95 응답 시간이 2초 이상이면 온콜 채널과 서비스 담당 팀에 공유한다.">
+                  <span class="suggestion-row-top"><span class="suggestion-row-title">3. 공유 기준</span><span class="badge c">pending</span></span>
+                  <span class="suggestion-row-text">문제가 크면 관련 팀에 공유한다</span>
+                </button>
+                <button class="suggestion-row" id="suggestion-4" data-target-highlight="highlight-4" data-detail-title="수정 제안 4" data-status="pending" data-original="상황에 맞게 담당자를 지정한다" data-analysis="상황과 담당자 지정 기준이 문서에 드러나지 않습니다." data-recommendation="원인이 배포 변경이면 배포 담당자, 인프라 장애이면 플랫폼 온콜, 외부 연동 장애이면 연동 서비스 담당자를 지정한다.">
+                  <span class="suggestion-row-top"><span class="suggestion-row-title">4. 담당자 기준</span><span class="badge c">pending</span></span>
+                  <span class="suggestion-row-text">상황에 맞게 담당자를 지정한다</span>
+                </button>
+                <button class="suggestion-row" id="suggestion-5" data-target-highlight="highlight-5" data-detail-title="수정 제안 5" data-status="applied" data-original="조치 전후의 오류율과 응답 시간을 비교하여 완화 여부를 판단한다" data-analysis="완화 판단 조건이 구체화되어 있습니다." data-recommendation="조치 후 5분 동안 오류율과 P95 응답 시간이 기준 이하로 유지되면 완화로 판단한다.">
+                  <span class="suggestion-row-top"><span class="suggestion-row-title">5. 완화 판단</span><span class="badge b">applied</span></span>
+                  <span class="suggestion-row-text">조치 전후 지표 비교</span>
+                </button>
+                <button class="suggestion-row" id="suggestion-6" data-target-highlight="highlight-6" data-detail-title="수정 제안 6" data-status="pending" data-original="정상화되었다고 판단되면 종료한다" data-analysis="정상화 판단 기준과 종료 전 확인 항목이 부족합니다." data-recommendation="오류율, 응답 시간, 주요 API 성공률이 10분 이상 기준 이하로 유지되면 장애 종료를 선언한다.">
+                  <span class="suggestion-row-top"><span class="suggestion-row-title">6. 종료 조건</span><span class="badge c">pending</span></span>
+                  <span class="suggestion-row-text">정상화되었다고 판단되면 종료한다</span>
+                </button>
+              </div>
+
+              <div class="suggestion-detail">
+                <div class="section-head">
+                  <h3 id="detail-title">수정 제안 1</h3>
+                  <span class="badge c" id="detail-status">pending</span>
+                </div>
+                <div class="detail-block">
+                  <span class="detail-label">수정 대상 문구</span>
+                  <p class="detail-value" id="detail-original">적절히 확인하고 조치한다</p>
+                </div>
+                <div class="detail-block">
+                  <span class="detail-label">분석결과</span>
+                  <p class="detail-value" id="detail-analysis">확인 대상과 조치 기준이 모호합니다.</p>
+                </div>
+                <div class="detail-block">
+                  <span class="detail-label">AI추천</span>
+                  <p class="detail-value" id="detail-recommendation">알림 ID, 오류율, 영향 API를 확인한 뒤 심각도 기준에 따라 조치한다.</p>
+                </div>
+                <div class="suggestion-actions">
+                  <button class="btn blue"><span class="icon check"></span>반영하기</button>
+                  <button class="btn"><span class="icon undo"></span>원복하기</button>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin" class="screen">
+        <div class="admin-layout">
+          <aside class="band admin-nav">
+            <button class="nav-item active">Dashboard</button>
+            <button class="nav-item">평가 기준 관리</button>
+            <button class="nav-item">프롬프트 관리</button>
+            <button class="nav-item">시스템 설정</button>
+            <button class="nav-item">평가 이력</button>
+          </aside>
+
+          <div>
+            <div class="metric-grid">
+              <div class="metric"><span class="muted">오늘 평가 문서</span><strong>18</strong></div>
+              <div class="metric"><span class="muted">일일 평가자수</span><strong>9</strong></div>
+              <div class="metric"><span class="muted">평균 완료 시간</span><strong>78초</strong></div>
+              <div class="metric"><span class="muted">실패 건수</span><strong>1</strong></div>
+              <div class="metric"><span class="muted">활성 기준</span><strong>v2026.05</strong></div>
+            </div>
+
+            <div class="management-grid">
+              <div class="manage-card"><h3>평가 기준 관리</h3><p class="muted">버전, 항목, 가중치, threshold</p><button class="btn">열기</button></div>
+              <div class="manage-card"><h3>프롬프트 관리</h3><p class="muted">Evaluator, Aggregator, Comparison</p><button class="btn">열기</button></div>
+              <div class="manage-card"><h3>모델 설정</h3><p class="muted">모델 목록, 활성 상태, timeout</p><button class="btn">열기</button></div>
+              <div class="manage-card"><h3>평가 이력</h3><p class="muted">Admin 상세, parsed response</p><button class="btn">열기</button></div>
+            </div>
+
+            <div class="split-admin">
+              <div class="band side-panel">
+                <div class="section-head">
+                  <h2>최근 평가 이력</h2>
+                  <button class="btn"><span class="icon refresh"></span>갱신</button>
+                </div>
+                <table>
+                  <thead><tr><th>문서명</th><th>등급</th><th>상태</th><th>요청자</th></tr></thead>
+                  <tbody>
+                    <tr><td>API 장애 대응 절차</td><td><span class="badge b">B</span></td><td>completed</td><td>김지훈</td></tr>
+                    <tr><td>배포 체크리스트</td><td><span class="badge c">C</span></td><td>retrying</td><td>박민서</td></tr>
+                    <tr><td>온보딩 가이드</td><td><span class="badge a">A</span></td><td>completed</td><td>이하나</td></tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="band side-panel">
+                <h2>시스템 설정</h2>
+                <div class="settings-row">
+                  <div><strong>raw response 저장</strong><p class="muted">Admin only · 7일 보관</p></div>
+                  <span class="toggle" aria-label="on"></span>
+                </div>
+                <div class="settings-row">
+                  <div><strong>chunk 최대 token</strong><p class="muted">6000 tokens</p></div>
+                  <button class="btn">수정</button>
+                </div>
+                <div class="settings-row">
+                  <div><strong>Comparison 모델</strong><p class="muted">gpt-4.1</p></div>
+                  <button class="btn">수정</button>
+                </div>
+                <div class="settings-row">
+                  <div><strong>등급 경계값</strong><p class="muted">Admin 설정 JSON</p></div>
+                  <button class="btn">수정</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll(".tab");
+    const screens = document.querySelectorAll(".screen");
+
+    tabs.forEach((tab) => {
+      tab.addEventListener("click", () => {
+        const target = tab.dataset.screen;
+        tabs.forEach((item) => item.classList.toggle("active", item === tab));
+        screens.forEach((screen) => screen.classList.toggle("active", screen.id === target));
+      });
+    });
+
+    const highlightEls = document.querySelectorAll("[data-target-card]");
+    const suggestionEls = document.querySelectorAll("[data-target-highlight]");
+
+    function selectPair(cardId, highlightId) {
+      document.querySelectorAll(".suggestion-row").forEach((card) => {
+        card.classList.toggle("selected", card.id === cardId);
+      });
+      document.querySelectorAll(".hl").forEach((item) => {
+        item.style.boxShadow = item.id === highlightId ? "0 0 0 3px rgba(37, 99, 235, .2)" : "";
+      });
+      const card = document.getElementById(cardId);
+      if (card) updateDetail(card);
+    }
+
+    function updateDetail(card) {
+      const title = document.getElementById("detail-title");
+      const status = document.getElementById("detail-status");
+      const original = document.getElementById("detail-original");
+      const analysis = document.getElementById("detail-analysis");
+      const recommendation = document.getElementById("detail-recommendation");
+      if (!title || !status || !original || !analysis || !recommendation) return;
+
+      title.textContent = card.dataset.detailTitle || "";
+      status.textContent = card.dataset.status || "";
+      status.className = `badge ${card.dataset.status === "applied" ? "b" : "c"}`;
+      original.textContent = card.dataset.original || "";
+      analysis.textContent = card.dataset.analysis || "";
+      recommendation.textContent = card.dataset.recommendation || "";
+    }
+
+    highlightEls.forEach((highlight) => {
+      highlight.addEventListener("click", () => {
+        const cardId = highlight.dataset.targetCard;
+        const card = document.getElementById(cardId);
+        if (!card) return;
+        selectPair(cardId, highlight.id);
+        card.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+
+    suggestionEls.forEach((card) => {
+      card.addEventListener("click", (event) => {
+        if (event.target.closest(".suggestion-actions")) return;
+        const highlightId = card.dataset.targetHighlight;
+        const highlight = document.getElementById(highlightId);
+        if (!highlight) return;
+        selectPair(card.id, highlightId);
+        highlight.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
+  </script>
+</body>
+</html>
